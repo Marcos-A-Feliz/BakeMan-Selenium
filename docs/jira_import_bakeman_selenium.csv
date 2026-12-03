@@ -1,0 +1,334 @@
+Issue ID,Issue Type,Summary,Description,Priority,Labels,Labels,Parent
+1,Epic,E1 - Aplicación web BakeMan (sistema bajo prueba),Construir la web de BakeMan con inicio de sesión y CRUD de ingredientes. Es el sistema sobre el que se automatizan las pruebas.,Highest,web,desarrollo,
+2,Epic,E2 - Automatización de pruebas con Selenium (C#),"Framework de pruebas (NUnit + Selenium WebDriver + Page Object Model) y casos de prueba por historia: camino feliz, negativa y límites.",Highest,selenium,pruebas,
+3,Epic,E3 - Reportes y evidencias,Reporte HTML con capturas automáticas de cada escenario y video demostrativo público.,High,reporte,evidencia,
+4,Epic,E4 - Documentación y entrega,"Repositorio público, README, tablero Jira accesible para profesor y monitor, y verificación de enlaces antes de entregar.",High,documentacion,entrega,
+5,Story,[HU-01] Construir la web BakeMan con login y CRUD de ingredientes,"Como desarrollador de pruebas, quiero una web ASP.NET Core MVC de BakeMan con inicio de sesión y gestión de ingredientes para tener un sistema funcional sobre el cual automatizar pruebas con Selenium.
+
+CRITERIOS DE ACEPTACIÓN
+A1. La web inicia con dotnet run y abre en http://localhost:5080.
+A2. Existe login con usuario demo (admin / Admin123!) y las rutas de ingredientes están protegidas.
+A3. Se puede crear, listar/buscar, editar y eliminar ingredientes (CRUD completo) con SQLite local.
+A4. Validaciones: nombre obligatorio (máx. 100), stock entre 0 y 999999.99, precio mayor que 0.
+A5. Todos los elementos que usarán las pruebas tienen id HTML estable (ver hoja Convenciones).
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si algún flujo CRUD falla o lanza error 500 en uso normal.
+R2. Se rechaza si las rutas de ingredientes son accesibles sin iniciar sesión.
+R3. Se rechaza si faltan ids estables en los elementos que usarán las pruebas.
+
+RAMA GIT: feature/HU-01-web-bakeman",Highest,web,desarrollo,1
+6,Story,[HU-02] Configurar el framework base de automatización con Selenium (C#),"Como tester automatizador, quiero un proyecto NUnit con Selenium WebDriver, Page Object Model y configuración central para escribir pruebas mantenibles y reutilizables.
+
+CRITERIOS DE ACEPTACIÓN
+A1. El proyecto BakeMan.Tests compila y ejecuta con dotnet test.
+A2. Chrome se abre y se cierra automáticamente en cada prueba (setup/teardown) usando Selenium Manager.
+A3. Existen Page Objects para Login, listado, formulario y confirmación de eliminación.
+A4. URL base y credenciales se leen de un único archivo de configuración.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se usa Selenium IDE o grabaciones (prohibido por la tarea).
+R2. Se rechaza si los selectores se repiten en los tests en lugar de estar en los Page Objects.
+R3. Se rechaza si la ejecución requiere pasos manuales.
+
+RAMA GIT: feature/HU-02-framework-selenium",High,selenium,framework,2
+7,Story,[HU-03] Iniciar sesión (pruebas de login),"Como administrador de la panadería, quiero iniciar sesión con mi usuario y contraseña para acceder al inventario de ingredientes.
+
+CRITERIOS DE ACEPTACIÓN
+A1. Con credenciales válidas se redirige a /Ingredients.
+A2. El formulario tiene usuario, contraseña y botón Ingresar.
+A3. Ante credenciales inválidas se muestra el mensaje de error junto al formulario.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si una contraseña incorrecta permite el acceso.
+R2. Se rechaza si campos vacíos o muy largos provocan error 500.
+R3. Se rechaza si el mensaje de error no se muestra.
+
+PRUEBAS AUTOMATIZADAS: TC-LOG-01, TC-LOG-02, TC-LOG-03
+
+RAMA GIT: feature/HU-03-pruebas-login",High,selenium,login,2
+8,Story,[HU-04] Crear ingrediente (pruebas de Create),"Como administrador de la panadería, quiero registrar un ingrediente con nombre, unidad, stock, precio y proveedor para mantener el inventario actualizado.
+
+CRITERIOS DE ACEPTACIÓN
+A1. Con datos válidos el ingrediente se guarda y aparece en el listado.
+A2. El nombre es obligatorio y admite hasta 100 caracteres.
+A3. El stock debe estar entre 0 y 999999.99 y el precio debe ser mayor que 0.
+A4. Tras guardar se muestra el mensaje ""Ingrediente creado"".
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se guarda un ingrediente sin nombre.
+R2. Se rechaza si se aceptan stock negativo o nombres de más de 100 caracteres.
+R3. Se rechaza si el ingrediente guardado no aparece en el listado.
+
+PRUEBAS AUTOMATIZADAS: TC-CRE-01, TC-CRE-02, TC-CRE-03
+
+RAMA GIT: feature/HU-04-pruebas-crear",High,selenium,crud,2
+9,Story,[HU-05] Consultar y buscar ingredientes (pruebas de Read),"Como administrador de la panadería, quiero ver el listado y buscar ingredientes por nombre para encontrar rápidamente un ingrediente.
+
+CRITERIOS DE ACEPTACIÓN
+A1. El listado muestra nombre, unidad, stock, precio y proveedor.
+A2. La búsqueda filtra por texto parcial sin distinguir mayúsculas.
+A3. Si no hay coincidencias se muestra ""No se encontraron ingredientes"".
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si la búsqueda devuelve ingredientes que no coinciden.
+R2. Se rechaza si una búsqueda sin resultados muestra una tabla vacía sin mensaje.
+R3. Se rechaza si textos largos o caracteres especiales causan error 500.
+
+PRUEBAS AUTOMATIZADAS: TC-REA-01, TC-REA-02, TC-REA-03
+
+RAMA GIT: feature/HU-05-pruebas-consultar",High,selenium,crud,2
+10,Story,[HU-06] Actualizar ingrediente (pruebas de Update),"Como administrador de la panadería, quiero editar los datos de un ingrediente existente para corregir información o ajustar el stock.
+
+CRITERIOS DE ACEPTACIÓN
+A1. El formulario de edición carga los datos actuales del ingrediente.
+A2. Al guardar cambios válidos se actualiza el listado y aparece ""Ingrediente actualizado"".
+A3. Se aplican las mismas validaciones que al crear.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se guarda un stock negativo.
+R2. Se rechaza si un cambio inválido modifica el registro.
+R3. Se rechaza si editar un id inexistente produce error 500.
+
+PRUEBAS AUTOMATIZADAS: TC-UPD-01, TC-UPD-02, TC-UPD-03
+
+RAMA GIT: feature/HU-06-pruebas-actualizar",High,selenium,crud,2
+11,Story,[HU-07] Eliminar ingrediente con confirmación (pruebas de Delete),"Como administrador de la panadería, quiero eliminar un ingrediente después de confirmarlo para retirar productos que ya no se usan sin hacerlo por error.
+
+CRITERIOS DE ACEPTACIÓN
+A1. Eliminar muestra una página de confirmación con el nombre del ingrediente.
+A2. Al confirmar, el ingrediente desaparece del listado y aparece ""Ingrediente eliminado"".
+A3. Al cancelar se vuelve al listado sin cambios.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se elimina sin pedir confirmación.
+R2. Se rechaza si cancelar elimina el registro.
+R3. Se rechaza si nombres con tildes o ñ rompen la eliminación.
+
+PRUEBAS AUTOMATIZADAS: TC-DEL-01, TC-DEL-02, TC-DEL-03
+
+RAMA GIT: feature/HU-07-pruebas-eliminar",High,selenium,crud,2
+12,Story,[HU-08] Generar reporte HTML con capturas automáticas,"Como estudiante evaluado, quiero un reporte HTML con el resultado de cada prueba y su captura de pantalla para evidenciar la ejecución ante el profesor.
+
+CRITERIOS DE ACEPTACIÓN
+A1. Al terminar dotnet test se genera reports/ReporteSelenium.html.
+A2. Cada uno de los 15 escenarios tiene captura automática, también cuando pasa.
+A3. El reporte muestra nombre, tipo (feliz/negativa/límites), estado, duración y captura.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si las capturas se toman manualmente.
+R2. Se rechaza si el reporte no lista los 15 escenarios.
+R3. Se rechaza si las capturas no abren desde el HTML (rutas rotas).
+
+RAMA GIT: feature/HU-08-reporte-html",High,reporte,evidencia,3
+13,Story,"[HU-09] Dejar repositorio, Jira y enlaces listos para la entrega","Como estudiante, quiero dejar el repositorio, el tablero Jira y los enlaces accesibles para entregar sin perder puntos por problemas de acceso.
+
+CRITERIOS DE ACEPTACIÓN
+A1. Repositorio bakeman-selenium en GitHub, público, con README (cómo ejecutar la web y las pruebas, estructura e historias).
+A2. Proyecto Jira con historias, criterios de aceptación y rechazo y tareas visibles para el profesor y el monitor.
+A3. Video demostrativo en YouTube con visibilidad Pública (o OneDrive abierto): muestra la web, Jira, dotnet test y el reporte.
+A4. Los 3 enlaces (repositorio, Jira, video) probados en incógnito y pegados en ""Texto en línea"".
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si el repositorio pide permisos (penalización -80%).
+R2. Se rechaza si Jira no es accesible para el profesor o el monitor (penalización -20%).
+R3. Se rechaza si el video está en Google Drive o requiere iniciar sesión.
+R4. Se rechaza si hay commits o cambios después de la fecha límite.
+
+RAMA GIT: feature/HU-09-documentacion-entrega",Highest,documentacion,entrega,4
+14,Subtask,[HU-01] Crear solución y proyecto ASP.NET Core MVC (BakeMan.Web),Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,Highest,web,desarrollo,5
+15,Subtask,[HU-01] Reutilizar entidad Ingredient y crear DbContext SQLite con datos semilla,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,Highest,web,desarrollo,5
+16,Subtask,[HU-01] Implementar login por cookies con usuario demo,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,Highest,web,desarrollo,5
+17,Subtask,[HU-01] Implementar listado y búsqueda de ingredientes,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,High,web,desarrollo,5
+18,Subtask,[HU-01] Implementar crear y editar ingredientes con validaciones,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,High,web,desarrollo,5
+19,Subtask,[HU-01] Implementar eliminar con página de confirmación,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,High,web,desarrollo,5
+20,Subtask,[HU-01] Asignar ids HTML estables y probar el flujo manualmente,Tarea de la historia HU-01. Rama Git: feature/HU-01-web-bakeman.,High,web,desarrollo,5
+21,Subtask,[HU-02] Crear proyecto NUnit y agregar Selenium.WebDriver,Tarea de la historia HU-02. Rama Git: feature/HU-02-framework-selenium.,High,selenium,framework,6
+22,Subtask,[HU-02] Implementar BaseTest (setup/teardown y opción headless),Tarea de la historia HU-02. Rama Git: feature/HU-02-framework-selenium.,High,selenium,framework,6
+23,Subtask,"[HU-02] Implementar Page Objects (LoginPage, IngredientListPage, IngredientFormPage, DeletePage)",Tarea de la historia HU-02. Rama Git: feature/HU-02-framework-selenium.,High,selenium,framework,6
+24,Subtask,[HU-02] Implementar TestConfig (URL base y credenciales),Tarea de la historia HU-02. Rama Git: feature/HU-02-framework-selenium.,Medium,selenium,framework,6
+25,Subtask,[TC-LOG-01] Camino feliz: Login con credenciales válidas,"Historia: HU-03
+Tipo de prueba: Camino feliz
+Escenario: Login con credenciales válidas
+Precondiciones: Web en ejecución; sin sesión iniciada
+Pasos:
+1. Abrir /Account/Login
+2. Escribir usuario y contraseña
+3. Clic en Ingresar
+Datos de prueba: admin / Admin123!
+Resultado esperado: Redirige a /Ingredients; se ve la tabla tblIngredients y el enlace lnkLogout.
+Test automatizado: TC_LOG_01_CaminoFeliz_LoginValido
+Evidencia: captura automática en el reporte HTML.",High,selenium,caso-de-prueba,7
+26,Subtask,[TC-LOG-02] Negativa: Contraseña incorrecta,"Historia: HU-03
+Tipo de prueba: Negativa
+Escenario: Contraseña incorrecta
+Precondiciones: Web en ejecución; sin sesión iniciada
+Pasos:
+1. Abrir /Account/Login
+2. Escribir usuario y contraseña incorrecta
+3. Clic en Ingresar
+Datos de prueba: admin / ClaveMala1
+Resultado esperado: Permanece en /Account/Login; lblLoginError muestra ""Usuario o contraseña incorrectos""; no existe lnkLogout.
+Test automatizado: TC_LOG_02_Negativa_PasswordIncorrecta
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,7
+27,Subtask,[TC-LOG-03] Límites: Campos vacíos y usuario de 256 caracteres,"Historia: HU-03
+Tipo de prueba: Límites
+Escenario: Campos vacíos y usuario de 256 caracteres
+Precondiciones: Web en ejecución; sin sesión iniciada
+Pasos:
+1. Abrir /Account/Login
+2. Enviar con usuario y contraseña vacíos
+3. Repetir con un usuario de 256 caracteres y contraseña válida
+Datos de prueba: vacío/vacío; 256 x 'a' / Admin123!
+Resultado esperado: Ambos intentos se rechazan con mensaje de error y sin página de error del servidor (500).
+Test automatizado: TC_LOG_03_Limites_CamposVaciosYUsuarioLargo
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,7
+28,Subtask,[TC-CRE-01] Camino feliz: Crear ingrediente con datos válidos,"Historia: HU-04
+Tipo de prueba: Camino feliz
+Escenario: Crear ingrediente con datos válidos
+Precondiciones: Sesión iniciada
+Pasos:
+1. Clic en lnkCreate
+2. Completar nombre único, unidad, stock, precio y proveedor
+3. Clic en Guardar
+Datos de prueba: Harina QA {timestamp}; Kilogram; stock 25; precio 45.50
+Resultado esperado: Redirige al listado; lblMessage muestra ""Ingrediente creado"" y el ingrediente aparece en la tabla.
+Test automatizado: TC_CRE_01_CaminoFeliz_CrearIngredienteValido
+Evidencia: captura automática en el reporte HTML.",High,selenium,caso-de-prueba,8
+29,Subtask,[TC-CRE-02] Negativa: Crear ingrediente sin nombre,"Historia: HU-04
+Tipo de prueba: Negativa
+Escenario: Crear ingrediente sin nombre
+Precondiciones: Sesión iniciada
+Pasos:
+1. Clic en lnkCreate
+2. Dejar el nombre vacío y completar stock y precio
+3. Clic en Guardar
+Datos de prueba: nombre vacío; stock 10; precio 5
+Resultado esperado: Permanece en el formulario; err-Name muestra ""El nombre es obligatorio""; el ingrediente no se agrega.
+Test automatizado: TC_CRE_02_Negativa_NombreVacio
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,8
+30,Subtask,[TC-CRE-03] Límites: Nombre de 100 y 101 caracteres,"Historia: HU-04
+Tipo de prueba: Límites
+Escenario: Nombre de 100 y 101 caracteres
+Precondiciones: Sesión iniciada
+Pasos:
+1. Crear ingrediente con nombre de 100 caracteres y stock 0
+2. Crear ingrediente con nombre de 101 caracteres
+Datos de prueba: 100 x 'a' (stock 0); 101 x 'a'
+Resultado esperado: El de 100 caracteres (stock 0) se crea; el de 101 se rechaza con err-Name ""El nombre no puede superar 100 caracteres"".
+Test automatizado: TC_CRE_03_Limites_Nombre100y101
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,8
+31,Subtask,[TC-REA-01] Camino feliz: Buscar por texto parcial,"Historia: HU-05
+Tipo de prueba: Camino feliz
+Escenario: Buscar por texto parcial
+Precondiciones: Sesión iniciada; datos semilla cargados
+Pasos:
+1. Abrir /Ingredients
+2. Escribir el texto en txtSearch
+3. Clic en btnSearch
+Datos de prueba: harina
+Resultado esperado: Se muestra al menos 1 fila y todas contienen ""harina"" sin distinguir mayúsculas.
+Test automatizado: TC_REA_01_CaminoFeliz_BusquedaParcial
+Evidencia: captura automática en el reporte HTML.",High,selenium,caso-de-prueba,9
+32,Subtask,[TC-REA-02] Negativa: Búsqueda sin coincidencias,"Historia: HU-05
+Tipo de prueba: Negativa
+Escenario: Búsqueda sin coincidencias
+Precondiciones: Sesión iniciada
+Pasos:
+1. Abrir /Ingredients
+2. Buscar un texto inexistente
+Datos de prueba: zzzNoExiste
+Resultado esperado: 0 filas en la tabla y lblNoResults muestra ""No se encontraron ingredientes"".
+Test automatizado: TC_REA_02_Negativa_SinResultados
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,9
+33,Subtask,"[TC-REA-03] Límites: Búsquedas de 1 carácter, 150 caracteres y caracteres especiales","Historia: HU-05
+Tipo de prueba: Límites
+Escenario: Búsquedas de 1 carácter, 150 caracteres y caracteres especiales
+Precondiciones: Sesión iniciada
+Pasos:
+1. Buscar 1 carácter
+2. Buscar 150 caracteres
+3. Buscar caracteres especiales
+Datos de prueba: a; 150 x 'x'; '<>&""
+Resultado esperado: Las tres búsquedas cargan sin error 500; la de 150 caracteres muestra lblNoResults.
+Test automatizado: TC_REA_03_Limites_TextoCortoLargoYEspeciales
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,9
+34,Subtask,[TC-UPD-01] Camino feliz: Editar stock y precio,"Historia: HU-06
+Tipo de prueba: Camino feliz
+Escenario: Editar stock y precio
+Precondiciones: Sesión iniciada; ingrediente creado por la prueba con stock 10
+Pasos:
+1. Clic en lnkEdit del ingrediente
+2. Cambiar stock y precio
+3. Clic en Guardar
+Datos de prueba: stock 75; precio 50
+Resultado esperado: lblMessage muestra ""Ingrediente actualizado"" y la fila muestra stock 75.
+Test automatizado: TC_UPD_01_CaminoFeliz_EditarStockYPrecio
+Evidencia: captura automática en el reporte HTML.",High,selenium,caso-de-prueba,10
+35,Subtask,[TC-UPD-02] Negativa: Editar con stock negativo,"Historia: HU-06
+Tipo de prueba: Negativa
+Escenario: Editar con stock negativo
+Precondiciones: Sesión iniciada; ingrediente creado por la prueba con stock 10
+Pasos:
+1. Clic en lnkEdit del ingrediente
+2. Escribir stock negativo
+3. Clic en Guardar
+Datos de prueba: stock -5
+Resultado esperado: Permanece en el formulario; err-Stock muestra ""El stock no puede ser negativo""; la fila conserva stock 10.
+Test automatizado: TC_UPD_02_Negativa_StockNegativo
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,10
+36,Subtask,"[TC-UPD-03] Límites: Stock 0, 999999.99 y 1000000","Historia: HU-06
+Tipo de prueba: Límites
+Escenario: Stock 0, 999999.99 y 1000000
+Precondiciones: Sesión iniciada; ingrediente creado por la prueba
+Pasos:
+1. Guardar stock 0
+2. Guardar stock 999999.99
+3. Intentar guardar stock 1000000
+Datos de prueba: 0; 999999.99; 1000000
+Resultado esperado: 0 y 999999.99 se guardan; 1000000 se rechaza con err-Stock ""El stock debe estar entre 0 y 999999.99"".
+Test automatizado: TC_UPD_03_Limites_StockMinimoYMaximo
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,10
+37,Subtask,[TC-DEL-01] Camino feliz: Eliminar confirmando,"Historia: HU-07
+Tipo de prueba: Camino feliz
+Escenario: Eliminar confirmando
+Precondiciones: Sesión iniciada; ingrediente creado por la prueba
+Pasos:
+1. Clic en lnkDelete del ingrediente
+2. Verificar lblDeleteName
+3. Clic en btnConfirmDelete
+Datos de prueba: ingrediente de la prueba
+Resultado esperado: lblMessage muestra ""Ingrediente eliminado"" y el nombre ya no aparece en el listado.
+Test automatizado: TC_DEL_01_CaminoFeliz_EliminarConfirmando
+Evidencia: captura automática en el reporte HTML.",High,selenium,caso-de-prueba,11
+38,Subtask,[TC-DEL-02] Negativa: Cancelar la eliminación,"Historia: HU-07
+Tipo de prueba: Negativa
+Escenario: Cancelar la eliminación
+Precondiciones: Sesión iniciada; ingrediente creado por la prueba
+Pasos:
+1. Clic en lnkDelete del ingrediente
+2. Clic en lnkCancelDelete
+Datos de prueba: ingrediente de la prueba
+Resultado esperado: Regresa al listado y el ingrediente sigue presente.
+Test automatizado: TC_DEL_02_Negativa_CancelarEliminacion
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,11
+39,Subtask,[TC-DEL-03] Límites: Eliminar ingrediente de 100 caracteres con tildes y ñ,"Historia: HU-07
+Tipo de prueba: Límites
+Escenario: Eliminar ingrediente de 100 caracteres con tildes y ñ
+Precondiciones: Sesión iniciada
+Pasos:
+1. Crear ingrediente con nombre de 100 caracteres con tildes y ñ
+2. Eliminarlo confirmando
+Datos de prueba: Añejo ñandú áéíóú... (100 caracteres)
+Resultado esperado: El ingrediente se elimina y desaparece del listado sin error.
+Test automatizado: TC_DEL_03_Limites_NombreLargoConTildes
+Evidencia: captura automática en el reporte HTML.",Medium,selenium,caso-de-prueba,11
+40,Subtask,[HU-08] Integrar ExtentReports en el proyecto de pruebas,Tarea de la historia HU-08. Rama Git: feature/HU-08-reporte-html.,High,reporte,evidencia,12
+41,Subtask,[HU-08] Capturar pantalla automática en TearDown (pasa o falla),Tarea de la historia HU-08. Rama Git: feature/HU-08-reporte-html.,High,reporte,evidencia,12
+42,Subtask,[HU-08] Adjuntar capturas al reporte con rutas relativas,Tarea de la historia HU-08. Rama Git: feature/HU-08-reporte-html.,High,reporte,evidencia,12
+43,Subtask,[HU-08] Ejecutar la suite completa y guardar reporte y capturas como evidencia,Tarea de la historia HU-08. Rama Git: feature/HU-08-reporte-html.,High,reporte,evidencia,12
+44,Subtask,[HU-09] Crear repositorio público y subir la base con .gitignore y README,Tarea de la historia HU-09. Rama Git: feature/HU-09-documentacion-entrega.,Highest,documentacion,entrega,13
+45,Subtask,[HU-09] Importar el backlog en Jira y mover las tarjetas a medida que se avanza,Tarea de la historia HU-09. Rama Git: feature/HU-09-documentacion-entrega.,High,documentacion,entrega,13
+46,Subtask,[HU-09] Dar acceso a Jira al profesor y al monitor y verificarlo,Tarea de la historia HU-09. Rama Git: feature/HU-09-documentacion-entrega.,Highest,documentacion,entrega,13
+47,Subtask,[HU-09] Grabar la ejecución de las pruebas y subir el video a YouTube como Público,Tarea de la historia HU-09. Rama Git: feature/HU-09-documentacion-entrega.,High,documentacion,entrega,13
+48,Subtask,[HU-09] Probar los 3 enlaces en incógnito y entregar en Texto en línea,Tarea de la historia HU-09. Rama Git: feature/HU-09-documentacion-entrega.,Highest,documentacion,entrega,13

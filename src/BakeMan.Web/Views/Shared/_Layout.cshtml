@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>BakeMan - @ViewData["Title"]</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #faf6f0; color: #333; }
+        header { background: #8b5a2b; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
+        header a { color: #fff; margin-left: 16px; }
+        main { padding: 24px; max-width: 1000px; margin: auto; }
+        table { border-collapse: collapse; width: 100%; background: #fff; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f0e3d0; }
+        .msg { background: #d9f2d9; padding: 8px 12px; margin-bottom: 12px; }
+        .err { color: #b00020; display: block; font-size: 13px; }
+        .error-box { background: #fde0e0; color: #b00020; padding: 8px 12px; margin-bottom: 12px; }
+        label { display: block; margin-top: 10px; }
+        input, select { padding: 6px; width: 320px; }
+        button, .btn { padding: 8px 14px; margin-top: 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<header>
+    <strong>BakeMan - Inventario</strong>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <span><span id="lblUserName">@User.Identity.Name</span> <a id="lnkLogout" href="/Account/Logout">Cerrar sesión</a></span>
+    }
+</header>
+<main>
+    @if (TempData["Message"] is string m)
+    {
+        <div id="lblMessage" class="msg">@m</div>
+    }
+    @RenderBody()
+</main>
+</body>
+</html>

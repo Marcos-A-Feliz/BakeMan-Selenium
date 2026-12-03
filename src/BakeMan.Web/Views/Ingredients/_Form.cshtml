@@ -1,0 +1,35 @@
+@model IngredientForm
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var v) ? v : "";
+}
+<form method="post" novalidate>
+    <label for="txtName">Nombre</label>
+    <input id="txtName" name="Name" type="text" value="@Model.Name" />
+    @if (Err("Name") != "") { <span id="err-Name" class="err">@Err("Name")</span> }
+
+    <label for="txtDescription">Descripción</label>
+    <input id="txtDescription" name="Description" type="text" value="@Model.Description" />
+
+    <label for="ddlUnit">Unidad</label>
+    <select id="ddlUnit" name="Unit">
+        @foreach (var u in new[] { "Kilogram", "Gram", "Liter", "Milliliter", "Unit" })
+        {
+            <option value="@u" selected="@(Model.Unit == u)">@u</option>
+        }
+    </select>
+
+    <label for="txtStock">Stock</label>
+    <input id="txtStock" name="Stock" type="text" value="@Model.Stock" />
+    @if (Err("Stock") != "") { <span id="err-Stock" class="err">@Err("Stock")</span> }
+
+    <label for="txtPrice">Precio</label>
+    <input id="txtPrice" name="Price" type="text" value="@Model.Price" />
+    @if (Err("Price") != "") { <span id="err-Price" class="err">@Err("Price")</span> }
+
+    <label for="txtSupplier">Proveedor</label>
+    <input id="txtSupplier" name="Supplier" type="text" value="@Model.Supplier" />
+
+    <br />
+    <button id="btnSave" type="submit">Guardar</button>
+    <a id="lnkBackToList" class="btn" href="/Ingredients">Volver al listado</a>
+</form>

@@ -1,0 +1,14 @@
+@{ ViewData["Title"] = "Iniciar sesión"; }
+<h2>Iniciar sesión</h2>
+@if (ViewBag.Error is string e)
+{
+    <div id="lblLoginError" class="error-box">@e</div>
+}
+<form method="post" action="/Account/Login" novalidate>
+    <label for="txtUsername">Usuario</label>
+    <input id="txtUsername" name="username" type="text" />
+    <label for="txtPassword">Contraseña</label>
+    <input id="txtPassword" name="password" type="password" />
+    <br />
+    <button id="btnLogin" type="submit">Ingresar</button>
+</form>

@@ -1,0 +1,8 @@
+@model Ingredient
+@{ ViewData["Title"] = "Eliminar ingrediente"; }
+<h2>Eliminar ingrediente</h2>
+<p>¿Seguro que deseas eliminar <strong id="lblDeleteName">@Model.Name</strong>?</p>
+<form method="post">
+    <button id="btnConfirmDelete" type="submit">Eliminar</button>
+    <a id="lnkCancelDelete" class="btn" href="/Ingredients">Cancelar</a>
+</form>

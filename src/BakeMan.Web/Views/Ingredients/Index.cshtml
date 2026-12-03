@@ -1,0 +1,35 @@
+@using System.Globalization
+@model List<Ingredient>
+@{ ViewData["Title"] = "Ingredientes"; }
+<h2>Ingredientes</h2>
+<form method="get" action="/Ingredients">
+    <input id="txtSearch" name="search" type="text" value="@ViewBag.Search" placeholder="Buscar por nombre" />
+    <button id="btnSearch" type="submit">Buscar</button>
+    <a id="lnkCreate" class="btn" href="/Ingredients/Create">Nuevo ingrediente</a>
+</form>
+<br />
+<table id="tblIngredients">
+    <thead>
+        <tr><th>Nombre</th><th>Unidad</th><th>Stock</th><th>Precio</th><th>Proveedor</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var i in Model)
+    {
+        <tr id="row-@i.Id" data-name="@i.Name">
+            <td class="name">@i.Name</td>
+            <td class="unit">@i.Unit</td>
+            <td class="stock">@i.CurrentStock.ToString("0.##", CultureInfo.InvariantCulture)</td>
+            <td class="price">@i.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)</td>
+            <td class="supplier">@i.Supplier</td>
+            <td>
+                <a id="lnkEdit-@i.Id" href="/Ingredients/Edit/@i.Id">Editar</a> |
+                <a id="lnkDelete-@i.Id" href="/Ingredients/Delete/@i.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (Model.Count == 0)
+{
+    <p id="lblNoResults">No se encontraron ingredientes</p>
+}
