@@ -19,7 +19,7 @@ public class IngredientFormPage : PageBase
     public void SetStock(string stock) => Type("txtStock", stock);
     public void Save() => Click("btnSave");
 
-    public string NameError => TextOrEmpty("err-Name");
-    public string StockError => TextOrEmpty("err-Stock");
-    public string PriceError => TextOrEmpty("err-Price");
+public string NameError => WaitTextOrEmpty("err-Name");
+public string StockError => WaitTextOrEmpty("err-Stock");
+public string PriceError => WaitTextOrEmpty("err-Price");
 }

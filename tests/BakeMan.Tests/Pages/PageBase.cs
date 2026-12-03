@@ -41,6 +41,12 @@ public abstract class PageBase
         return els.Count > 0 ? els[0].Text.Trim() : "";
     }
 
+    public string WaitTextOrEmpty(string id, int seconds = 5)
+{
+    try { return WaitFor(By.Id(id), seconds).Text.Trim(); }
+    catch (WebDriverTimeoutException) { return ""; }
+}
+
     public bool Exists(string id) => Driver.FindElements(By.Id(id)).Count > 0;
 
     public string CurrentPath => new Uri(Driver.Url).AbsolutePath;

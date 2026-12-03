@@ -20,6 +20,7 @@ public abstract class BaseTest
         options.AddArgument("--window-size=1366,900");
         options.AddArgument("--disable-notifications");
         Driver = new ChromeDriver(options); // Selenium Manager descarga chromedriver solo
+        Driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(30);
 
         var name = TestContext.CurrentContext.Test.Name;
         _test = ReportManager.Extent.CreateTest(name);

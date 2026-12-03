@@ -20,6 +20,6 @@ public class LoginPage : PageBase
         Click("btnLogin");
     }
 
-    public string ErrorText => TextOrEmpty("lblLoginError");
+    public string ErrorText => WaitTextOrEmpty("lblLoginError");
     public bool HasLogoutLink => Exists("lnkLogout");
 }
