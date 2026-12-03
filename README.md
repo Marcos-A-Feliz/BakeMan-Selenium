@@ -39,5 +39,5 @@ El reporte queda en `reports/ReporteSelenium.html`.
 
 Las historias HU-01, HU-02, HU-08 y HU-09 (web, framework, reporte y entrega) y todos los criterios de aceptación y rechazo están en Jira y en `docs/`.
 
-## Ramas
-`main` + una rama por historia (`feature/HU-0X-...`). Commits: `HU-0X: descripción`.
+## Control de versiones
+Rama `main`. Cada commit lleva el código de la historia de usuario, por ejemplo `HU-08: pruebas en verde y reporte HTML`.
