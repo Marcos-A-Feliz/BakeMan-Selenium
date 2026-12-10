@@ -1,0 +1,39 @@
+@model MovementForm
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var v) ? v : "";
+}
+@{
+    ViewData["Title"] = "Registrar salida";
+    var ingredients = ViewBag.Ingredients as List<Ingredient> ?? new List<Ingredient>();
+    var reasons = ViewBag.Reasons as string[] ?? new string[0];
+}
+<h2>Registrar salida de ingrediente</h2>
+<form method="post" novalidate>
+    <label for="ddlIngredient">Ingrediente</label>
+    <select id="ddlIngredient" name="IngredientId">
+        <option value="">(Selecciona)</option>
+        @foreach (var i in ingredients)
+        {
+            <option value="@i.Id" selected="@(Model.IngredientId == i.Id.ToString())">@i.Name</option>
+        }
+    </select>
+    @if (Err("Ingredient") != "") { <span id="err-Ingredient" class="err">@Err("Ingredient")</span> }
+
+    <label for="txtQuantity">Cantidad</label>
+    <input id="txtQuantity" name="Quantity" type="text" value="@Model.Quantity" />
+    @if (Err("Quantity") != "") { <span id="err-Quantity" class="err">@Err("Quantity")</span> }
+
+    <label for="ddlReason">Motivo</label>
+    <select id="ddlReason" name="Reason">
+        <option value="">(Selecciona)</option>
+        @foreach (var r in reasons)
+        {
+            <option value="@r" selected="@(Model.Reason == r)">@r</option>
+        }
+    </select>
+    @if (Err("Reason") != "") { <span id="err-Reason" class="err">@Err("Reason")</span> }
+
+    <br />
+    <button id="btnSave" type="submit">Guardar</button>
+    <a id="lnkBackToList" class="btn" href="/Movements">Ver movimientos</a>
+</form>
