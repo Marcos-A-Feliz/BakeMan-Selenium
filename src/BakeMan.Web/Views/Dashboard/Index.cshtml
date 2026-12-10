@@ -1,0 +1,9 @@
+@model DashboardModel
+@{ ViewData["Title"] = "Panel"; }
+<h2>Panel de indicadores</h2>
+<div class="cards">
+    <div class="card">Total de ingredientes<span id="lblTotalIngredients" class="num">@Model.TotalIngredients</span></div>
+    <div class="card">Ingredientes con stock bajo<span id="lblLowStockCount" class="num">@Model.LowStock</span></div>
+    <div class="card">Valor del inventario<span id="lblInventoryValue" class="num">@Model.InventoryValue.ToString("0.00", CultureInfo.InvariantCulture)</span></div>
+    <div class="card">Movimientos del día<span id="lblMovementsToday" class="num">@Model.MovementsToday</span></div>
+</div>

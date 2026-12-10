@@ -1,4 +1,3 @@
-@using System.Globalization
 @model List<Ingredient>
 @{ ViewData["Title"] = "Ingredientes"; }
 <h2>Ingredientes</h2>
@@ -10,7 +9,7 @@
 <br />
 <table id="tblIngredients">
     <thead>
-        <tr><th>Nombre</th><th>Unidad</th><th>Stock</th><th>Precio</th><th>Proveedor</th><th>Acciones</th></tr>
+        <tr><th>Nombre</th><th>Unidad</th><th>Stock</th><th>Mínimo</th><th>Precio</th><th>Proveedor</th><th>Estado</th><th>Acciones</th></tr>
     </thead>
     <tbody>
     @foreach (var i in Model)
@@ -19,8 +18,10 @@
             <td class="name">@i.Name</td>
             <td class="unit">@i.Unit</td>
             <td class="stock">@i.CurrentStock.ToString("0.##", CultureInfo.InvariantCulture)</td>
+            <td class="minimum">@i.MinimumStock.ToString("0.##", CultureInfo.InvariantCulture)</td>
             <td class="price">@i.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)</td>
-            <td class="supplier">@i.Supplier</td>
+            <td class="supplier">@i.Supplier?.Name</td>
+            <td>@if (i.IsLow) { <span id="low-@i.Id" class="low">Stock bajo</span> }</td>
             <td>
                 <a id="lnkEdit-@i.Id" href="/Ingredients/Edit/@i.Id">Editar</a> |
                 <a id="lnkDelete-@i.Id" href="/Ingredients/Delete/@i.Id">Eliminar</a>

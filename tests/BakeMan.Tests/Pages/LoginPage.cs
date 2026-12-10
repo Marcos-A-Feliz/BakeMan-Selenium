@@ -19,7 +19,4 @@ public class LoginPage : PageBase
         Type("txtPassword", password);
         Click("btnLogin");
     }
-
-    public string ErrorText => WaitTextOrEmpty("lblLoginError");
-    public bool HasLogoutLink => Exists("lnkLogout");
 }

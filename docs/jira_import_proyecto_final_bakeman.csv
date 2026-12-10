@@ -1,0 +1,232 @@
+Issue ID,Issue Type,Summary,Description,Priority,Labels,Labels,Parent,Story Points,Sprint
+1,Epic,E1 - Proveedores y compras,Gestión de proveedores y registro de entradas de ingredientes al inventario.,High,proveedores,compras,,,
+2,Epic,E2 - Control de inventario,"Control del stock: salidas, alertas de stock bajo y consulta por categoría.",Highest,inventario,,,,
+3,Epic,"E3 - Catálogo, recetas y producción","Productos de la panadería, sus recetas y el registro de la producción diaria.",Medium,productos,produccion,,,
+4,Epic,E4 - Reportes y administración,"Indicadores, reportes, exportación y administración de usuarios.",High,reportes,admin,,,
+5,Epic,"E5 - Gestión del proyecto, pruebas y entrega","Documentación, ceremonias Scrum, plan de pruebas, video y entrega final del proyecto.",Highest,gestion,entrega,,,
+6,Story,[HU-01] Gestionar proveedores,"Como administrador de la panadería, quiero registrar, consultar, editar y eliminar proveedores con sus datos de contacto para saber a quién le compro cada ingrediente.
+
+Requisito funcional: RF-01
+Puntos de historia: 5
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. Se puede crear un proveedor con nombre, teléfono y correo.
+A2. El nombre es obligatorio y no se repite.
+A3. El listado permite buscar por nombre.
+A4. Un proveedor con ingredientes asociados no se puede eliminar y se muestra un mensaje.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se guarda un proveedor sin nombre o con un nombre repetido.
+R2. Se rechaza si se elimina un proveedor con ingredientes asociados.
+R3. Se rechaza si el correo tiene un formato inválido y aun así se guarda.",High,proveedores,crud,1,5,Sprint 1 - Release 1
+7,Story,[HU-02] Registrar entradas de ingredientes,"Como administrador de la panadería, quiero registrar la compra de un ingrediente con cantidad, costo, fecha y proveedor para mantener el stock actualizado cuando llega mercancía.
+
+Requisito funcional: RF-02
+Puntos de historia: 5
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. Se elige un ingrediente, una cantidad mayor que 0, un costo y una fecha.
+A2. Al guardar, el stock del ingrediente aumenta en la cantidad registrada.
+A3. La entrada queda en el historial de movimientos con fecha y proveedor.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se acepta una cantidad de 0 o negativa.
+R2. Se rechaza si el stock no se actualiza tras guardar.
+R3. Se rechaza si se acepta una fecha futura.",High,compras,movimientos,1,5,Sprint 1 - Release 1
+8,Story,[HU-03] Registrar salidas de ingredientes,"Como empleado de producción, quiero registrar el consumo, la merma o el ajuste de un ingrediente con su motivo para reflejar en el sistema lo que realmente se usa.
+
+Requisito funcional: RF-03
+Puntos de historia: 3
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. Se elige un ingrediente, una cantidad mayor que 0 y un motivo (Producción, Merma o Ajuste).
+A2. Al guardar, el stock disminuye en la cantidad registrada.
+A3. La salida queda en el historial de movimientos.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si la cantidad supera el stock disponible y deja el stock negativo.
+R2. Se rechaza si se guarda sin motivo.
+R3. Se rechaza si el stock no se actualiza tras guardar.",High,inventario,movimientos,2,3,Sprint 1 - Release 1
+9,Story,[HU-04] Alerta de stock bajo,"Como administrador de la panadería, quiero ver qué ingredientes están en o por debajo de su stock mínimo para reponerlos antes de que se agoten.
+
+Requisito funcional: RF-04
+Puntos de historia: 3
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. Cada ingrediente tiene un stock mínimo configurable (0 o más).
+A2. Los ingredientes con stock menor o igual al mínimo se marcan como ""Stock bajo"".
+A3. Existe un listado de stock bajo ordenado del más urgente al menos urgente.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se marca como bajo un ingrediente con stock por encima del mínimo.
+R2. Se rechaza si la marca no se actualiza después de una entrada o una salida.
+R3. Se rechaza si se acepta un stock mínimo negativo.",Highest,inventario,alertas,2,3,Sprint 1 - Release 1
+10,Story,[HU-05] Reporte de inventario valorizado,"Como administrador de la panadería, quiero ver un reporte con el valor de cada ingrediente en stock y el total del inventario para conocer cuánto dinero tengo invertido en inventario.
+
+Requisito funcional: RF-05
+Puntos de historia: 3
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. La tabla muestra ingrediente, stock, precio unitario y valor (stock por precio).
+A2. El total general es la suma de los valores de todos los ingredientes.
+A3. El reporte muestra la fecha y hora de generación.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si el total no coincide con la suma de las filas.
+R2. Se rechaza si aparecen ingredientes eliminados.
+R3. Se rechaza si el reporte es accesible sin iniciar sesión.",Medium,reportes,inventario,4,3,Sprint 1 - Release 1
+11,Story,[HU-06] Panel de indicadores (dashboard),"Como administrador de la panadería, quiero ver al iniciar sesión un resumen con los indicadores principales del inventario para tener una visión rápida del estado de la panadería.
+
+Requisito funcional: RF-06
+Puntos de historia: 3
+Planificación: Sprint 1 - Release 1
+
+CRITERIOS DE ACEPTACIÓN
+A1. Muestra el total de ingredientes, los ingredientes con stock bajo, el valor del inventario y los movimientos del día.
+A2. Es la página que se ve al iniciar sesión.
+A3. Cada indicador coincide con el listado o reporte correspondiente.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si algún indicador no coincide con su listado.
+R2. Se rechaza si el panel es accesible sin iniciar sesión.",Medium,dashboard,reportes,4,3,Sprint 1 - Release 1
+12,Story,[HU-07] Gestionar productos,"Como administrador de la panadería, quiero registrar los productos que vende la panadería con nombre, precio y categoría para tener el catálogo de lo que se produce y se vende.
+
+Requisito funcional: RF-07
+Puntos de historia: 5
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. Se puede crear, editar, consultar y eliminar un producto.
+A2. El nombre es obligatorio y el precio debe ser mayor que 0.
+A3. El listado permite buscar por nombre.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si se guarda un producto sin nombre o con precio menor o igual a 0.",Medium,productos,crud,3,5,
+13,Story,[HU-08] Definir recetas de productos,"Como administrador de la panadería, quiero definir qué ingredientes y qué cantidades lleva cada producto para saber cuánto se consume al producir.
+
+Requisito funcional: RF-08
+Puntos de historia: 8
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. Un producto puede tener varios ingredientes con su cantidad por unidad.
+A2. Una receta no admite el mismo ingrediente repetido ni cantidades menores o iguales a 0.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si una receta queda sin ingredientes.",Medium,recetas,productos,3,8,
+14,Story,[HU-09] Registrar producción diaria,"Como empleado de producción, quiero registrar cuántas unidades de un producto se produjeron en el día para descontar automáticamente los ingredientes usados.
+
+Requisito funcional: RF-09
+Puntos de historia: 8
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. Al registrar la producción se descuentan los ingredientes según la receta.
+A2. No se permite producir si no alcanza el stock de algún ingrediente.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si la producción deja algún ingrediente con stock negativo.",Medium,produccion,recetas,3,8,
+15,Story,[HU-10] Administrar usuarios y roles,"Como administrador de la panadería, quiero crear usuarios con rol de Administrador o Empleado para controlar qué puede hacer cada persona en el sistema.
+
+Requisito funcional: RF-10
+Puntos de historia: 5
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. El administrador puede crear usuarios con usuario, contraseña y rol.
+A2. El empleado no puede entrar a proveedores, reportes ni administración de usuarios.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si un empleado accede a una pantalla exclusiva del administrador.",Medium,usuarios,seguridad,4,5,
+16,Story,[HU-11] Exportar reportes a CSV,"Como administrador de la panadería, quiero descargar el reporte de inventario valorizado en un archivo CSV para abrirlo y compartirlo en Excel.
+
+Requisito funcional: RF-11
+Puntos de historia: 2
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. El botón descarga un archivo CSV con las mismas filas y el total del reporte.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si el archivo no abre correctamente en Excel o si sus datos difieren del reporte.",Low,reportes,exportar,4,2,
+17,Story,[HU-12] Filtrar ingredientes por categoría,"Como empleado de producción, quiero filtrar el listado de ingredientes por categoría (Harinas, Lácteos, Endulzantes, Otros) para encontrar lo que necesito más rápido.
+
+Requisito funcional: RF-12
+Puntos de historia: 3
+Planificación: Backlog (Release 2)
+
+CRITERIOS DE ACEPTACIÓN
+A1. Cada ingrediente tiene una categoría.
+A2. El listado se puede filtrar por una categoría.
+
+CRITERIOS DE RECHAZO
+R1. Se rechaza si el filtro muestra ingredientes de otra categoría.",Low,inventario,busqueda,2,3,
+18,Subtask,[HU-01] Diseñar el modelo de datos y las vistas de: gestionar proveedores,Tarea de la historia HU-01. Responsable: Marcos Adrián Feliz.,High,proveedores,crud,6,,
+19,Subtask,[HU-01] Implementar: gestionar proveedores,Tarea de la historia HU-01. Responsable: Marcos Adrián Feliz.,High,proveedores,crud,6,,
+20,Subtask,[HU-01] Ejecutar pruebas manuales de: gestionar proveedores,Tarea de la historia HU-01. Responsable: Marcos Adrián Feliz.,Medium,proveedores,crud,6,,
+21,Subtask,[HU-01] Automatizar pruebas con Selenium (C#) de: gestionar proveedores,Tarea de la historia HU-01. Responsable: Marcos Adrián Feliz.,Medium,proveedores,crud,6,,
+22,Subtask,[HU-02] Diseñar el modelo de datos y las vistas de: registrar entradas de ingredientes,Tarea de la historia HU-02. Responsable: Marcos Adrián Feliz.,High,compras,movimientos,7,,
+23,Subtask,[HU-02] Implementar: registrar entradas de ingredientes,Tarea de la historia HU-02. Responsable: Marcos Adrián Feliz.,High,compras,movimientos,7,,
+24,Subtask,[HU-02] Ejecutar pruebas manuales de: registrar entradas de ingredientes,Tarea de la historia HU-02. Responsable: Marcos Adrián Feliz.,Medium,compras,movimientos,7,,
+25,Subtask,[HU-02] Automatizar pruebas con Selenium (C#) de: registrar entradas de ingredientes,Tarea de la historia HU-02. Responsable: Marcos Adrián Feliz.,Medium,compras,movimientos,7,,
+26,Subtask,[HU-03] Diseñar el modelo de datos y las vistas de: registrar salidas de ingredientes,Tarea de la historia HU-03. Responsable: Marcos Adrián Feliz.,High,inventario,movimientos,8,,
+27,Subtask,[HU-03] Implementar: registrar salidas de ingredientes,Tarea de la historia HU-03. Responsable: Marcos Adrián Feliz.,High,inventario,movimientos,8,,
+28,Subtask,[HU-03] Ejecutar pruebas manuales de: registrar salidas de ingredientes,Tarea de la historia HU-03. Responsable: Marcos Adrián Feliz.,Medium,inventario,movimientos,8,,
+29,Subtask,[HU-03] Automatizar pruebas con Selenium (C#) de: registrar salidas de ingredientes,Tarea de la historia HU-03. Responsable: Marcos Adrián Feliz.,Medium,inventario,movimientos,8,,
+30,Subtask,[HU-04] Diseñar el modelo de datos y las vistas de: alerta de stock bajo,Tarea de la historia HU-04. Responsable: Marcos Adrián Feliz.,High,inventario,alertas,9,,
+31,Subtask,[HU-04] Implementar: alerta de stock bajo,Tarea de la historia HU-04. Responsable: Marcos Adrián Feliz.,High,inventario,alertas,9,,
+32,Subtask,[HU-04] Ejecutar pruebas manuales de: alerta de stock bajo,Tarea de la historia HU-04. Responsable: Marcos Adrián Feliz.,Medium,inventario,alertas,9,,
+33,Subtask,[HU-04] Automatizar pruebas con Selenium (C#) de: alerta de stock bajo,Tarea de la historia HU-04. Responsable: Marcos Adrián Feliz.,Medium,inventario,alertas,9,,
+34,Subtask,[HU-05] Diseñar el modelo de datos y las vistas de: reporte de inventario valorizado,Tarea de la historia HU-05. Responsable: Marcos Adrián Feliz.,High,reportes,inventario,10,,
+35,Subtask,[HU-05] Implementar: reporte de inventario valorizado,Tarea de la historia HU-05. Responsable: Marcos Adrián Feliz.,High,reportes,inventario,10,,
+36,Subtask,[HU-05] Ejecutar pruebas manuales de: reporte de inventario valorizado,Tarea de la historia HU-05. Responsable: Marcos Adrián Feliz.,Medium,reportes,inventario,10,,
+37,Subtask,[HU-05] Automatizar pruebas con Selenium (C#) de: reporte de inventario valorizado,Tarea de la historia HU-05. Responsable: Marcos Adrián Feliz.,Medium,reportes,inventario,10,,
+38,Subtask,[HU-06] Diseñar el modelo de datos y las vistas de: panel de indicadores (dashboard),Tarea de la historia HU-06. Responsable: Marcos Adrián Feliz.,High,dashboard,reportes,11,,
+39,Subtask,[HU-06] Implementar: panel de indicadores (dashboard),Tarea de la historia HU-06. Responsable: Marcos Adrián Feliz.,High,dashboard,reportes,11,,
+40,Subtask,[HU-06] Ejecutar pruebas manuales de: panel de indicadores (dashboard),Tarea de la historia HU-06. Responsable: Marcos Adrián Feliz.,Medium,dashboard,reportes,11,,
+41,Subtask,[HU-06] Automatizar pruebas con Selenium (C#) de: panel de indicadores (dashboard),Tarea de la historia HU-06. Responsable: Marcos Adrián Feliz.,Medium,dashboard,reportes,11,,
+42,Subtask,[HU-07] Refinar criterios y estimar: gestionar productos,Tarea de la historia HU-07. Responsable: Marcos Adrián Feliz.,Low,productos,crud,12,,
+43,Subtask,[HU-07] Implementar: gestionar productos,Tarea de la historia HU-07. Responsable: Marcos Adrián Feliz.,Low,productos,crud,12,,
+44,Subtask,[HU-08] Refinar criterios y estimar: definir recetas de productos,Tarea de la historia HU-08. Responsable: Marcos Adrián Feliz.,Low,recetas,productos,13,,
+45,Subtask,[HU-08] Implementar: definir recetas de productos,Tarea de la historia HU-08. Responsable: Marcos Adrián Feliz.,Low,recetas,productos,13,,
+46,Subtask,[HU-09] Refinar criterios y estimar: registrar producción diaria,Tarea de la historia HU-09. Responsable: Marcos Adrián Feliz.,Low,produccion,recetas,14,,
+47,Subtask,[HU-09] Implementar: registrar producción diaria,Tarea de la historia HU-09. Responsable: Marcos Adrián Feliz.,Low,produccion,recetas,14,,
+48,Subtask,[HU-10] Refinar criterios y estimar: administrar usuarios y roles,Tarea de la historia HU-10. Responsable: Marcos Adrián Feliz.,Low,usuarios,seguridad,15,,
+49,Subtask,[HU-10] Implementar: administrar usuarios y roles,Tarea de la historia HU-10. Responsable: Marcos Adrián Feliz.,Low,usuarios,seguridad,15,,
+50,Subtask,[HU-11] Refinar criterios y estimar: exportar reportes a csv,Tarea de la historia HU-11. Responsable: Marcos Adrián Feliz.,Low,reportes,exportar,16,,
+51,Subtask,[HU-11] Implementar: exportar reportes a csv,Tarea de la historia HU-11. Responsable: Marcos Adrián Feliz.,Low,reportes,exportar,16,,
+52,Subtask,[HU-12] Refinar criterios y estimar: filtrar ingredientes por categoría,Tarea de la historia HU-12. Responsable: Marcos Adrián Feliz.,Low,inventario,busqueda,17,,
+53,Subtask,[HU-12] Implementar: filtrar ingredientes por categoría,Tarea de la historia HU-12. Responsable: Marcos Adrián Feliz.,Low,inventario,busqueda,17,,
+54,Task,Sprint Planning - 8 de diciembre,"Planificar el Sprint 1: objetivo, historias del Release 1 y estimación. Fecha propuesta: 8 dic.
+Responsable: Marcos Adrián Feliz.",Highest,gestion,entrega,5,,
+55,Task,Daily Scrum - 8 y 9 de diciembre,"Reunión diaria de 15 minutos: qué hice, qué haré y qué me bloquea. Fechas propuestas: 8 y 9 dic.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+56,Task,Sprint Review - 9 de diciembre,"Revisar y demostrar el incremento del Release 1. Fecha propuesta: 9 dic.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+57,Task,Sprint Retrospective - 9 de diciembre,"Qué salió bien, qué mejorar y acciones. Fecha propuesta: 9 dic.
+Responsable: Marcos Adrián Feliz.",Medium,gestion,entrega,5,,
+58,Task,"Redactar portada, nombre, tecnología, objetivo y alcance del documento","Puntos 1 a 5 de la estrategia de trabajo del PDF.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+59,Task,Redactar cronograma y definición del primer Release,"Tabla de actividades, plazos y responsables; requisitos funcionales y no funcionales del Release 1.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+60,Task,Documentar la metodología Scrum,"Tareas, equipo y roles, herramientas, épicas, ceremonias e historias de usuario.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+61,Task,Elaborar el plan de pruebas,"Requisitos, criterios de aceptación y rechazo, herramientas justificadas, cronograma, plantillas, equipo y plan de automatización.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+62,Task,Ejecutar pruebas manuales y documentar resultados,"Usar las plantillas de casos de prueba y guardar la evidencia.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+63,Task,Ejecutar pruebas automatizadas y guardar reporte y capturas,"dotnet test y reports/ReporteSelenium.html.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+64,Task,Grabar y publicar el video del Release 1,"Mostrar el incremento del sistema y las pruebas automatizadas. Público en YouTube u OneDrive.
+Responsable: Marcos Adrián Feliz.",High,gestion,entrega,5,,
+65,Task,Dar acceso a profesor y monitor en Jira y GitHub,"ktejada@itla.edu.do y 20186927@itla.edu.do. Verificar con un navegador en incógnito.
+Responsable: Marcos Adrián Feliz.",Highest,gestion,entrega,5,,
+66,Task,Exportar el documento a PDF y verificar el formato,"Calibri 11, títulos Calibri Light 16, justificado, interlineado sencillo, hojas numeradas, índice y portada.
+Responsable: Marcos Adrián Feliz.",Highest,gestion,entrega,5,,
+67,Task,Entregar antes del 10 de diciembre,"Subir PDF y enlaces funcionales. No modificar nada después de entregar.
+Responsable: Marcos Adrián Feliz.",Highest,gestion,entrega,5,,
