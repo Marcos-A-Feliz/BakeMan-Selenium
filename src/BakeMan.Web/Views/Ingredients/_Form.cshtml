@@ -2,6 +2,7 @@
 @functions {
     string Err(string key) => Model.Errors.TryGetValue(key, out var v) ? v : "";
 }
+@{ var suppliers = ViewBag.Suppliers as List<Supplier> ?? new List<Supplier>(); }
 <form method="post" novalidate>
     <label for="txtName">Nombre</label>
     <input id="txtName" name="Name" type="text" value="@Model.Name" />
@@ -22,12 +23,22 @@
     <input id="txtStock" name="Stock" type="text" value="@Model.Stock" />
     @if (Err("Stock") != "") { <span id="err-Stock" class="err">@Err("Stock")</span> }
 
+    <label for="txtMinimum">Stock mínimo</label>
+    <input id="txtMinimum" name="Minimum" type="text" value="@Model.Minimum" />
+    @if (Err("Minimum") != "") { <span id="err-Minimum" class="err">@Err("Minimum")</span> }
+
     <label for="txtPrice">Precio</label>
     <input id="txtPrice" name="Price" type="text" value="@Model.Price" />
     @if (Err("Price") != "") { <span id="err-Price" class="err">@Err("Price")</span> }
 
-    <label for="txtSupplier">Proveedor</label>
-    <input id="txtSupplier" name="Supplier" type="text" value="@Model.Supplier" />
+    <label for="ddlSupplier">Proveedor</label>
+    <select id="ddlSupplier" name="SupplierId">
+        <option value="">(Sin proveedor)</option>
+        @foreach (var s in suppliers)
+        {
+            <option value="@s.Id" selected="@(Model.SupplierId == s.Id.ToString())">@s.Name</option>
+        }
+    </select>
 
     <br />
     <button id="btnSave" type="submit">Guardar</button>

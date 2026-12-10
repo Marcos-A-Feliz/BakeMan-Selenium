@@ -2,7 +2,7 @@
 <h2>Iniciar sesión</h2>
 @if (ViewBag.Error is string e)
 {
-    <div id="lblLoginError" class="error-box">@e</div>
+    <div id="lblLoginError" class="errbox">@e</div>
 }
 <form method="post" action="/Account/Login" novalidate>
     <label for="txtUsername">Usuario</label>

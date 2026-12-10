@@ -6,20 +6,17 @@ public class IngredientFormPage : PageBase
 {
     public IngredientFormPage(IWebDriver driver) : base(driver) { }
 
-    public void Fill(string? name, string? description, string unit, string? stock, string? price, string? supplier)
+    public void Fill(string? name, string? description, string unit, string? stock, string? minimum, string? price, string? supplier)
     {
         Type("txtName", name);
         Type("txtDescription", description);
-        WaitFor(By.Id("ddlUnit")).SendKeys(unit); // escribir el texto selecciona la opcion
+        Choose("ddlUnit", unit);
         Type("txtStock", stock);
+        Type("txtMinimum", minimum);
         Type("txtPrice", price);
-        Type("txtSupplier", supplier);
+        if (!string.IsNullOrEmpty(supplier)) Choose("ddlSupplier", supplier);
     }
 
-    public void SetStock(string stock) => Type("txtStock", stock);
     public void Save() => Click("btnSave");
-
-public string NameError => WaitTextOrEmpty("err-Name");
-public string StockError => WaitTextOrEmpty("err-Stock");
-public string PriceError => WaitTextOrEmpty("err-Price");
+    public string NameError => WaitTextOrEmpty("err-Name");
 }

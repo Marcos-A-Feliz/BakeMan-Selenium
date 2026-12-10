@@ -1,0 +1,32 @@
+@model List<Supplier>
+@{ ViewData["Title"] = "Proveedores"; }
+<h2>Proveedores</h2>
+<form method="get" action="/Suppliers">
+    <input id="txtSearch" name="search" type="text" value="@ViewBag.Search" placeholder="Buscar por nombre" />
+    <button id="btnSearch" type="submit">Buscar</button>
+    <a id="lnkCreate" class="btn" href="/Suppliers/Create">Nuevo proveedor</a>
+</form>
+<br />
+<table id="tblSuppliers">
+    <thead>
+        <tr><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr id="srow-@s.Id" data-name="@s.Name">
+            <td class="name">@s.Name</td>
+            <td class="phone">@s.Phone</td>
+            <td class="email">@s.Email</td>
+            <td>
+                <a id="lnkEdit-@s.Id" href="/Suppliers/Edit/@s.Id">Editar</a> |
+                <a id="lnkDelete-@s.Id" href="/Suppliers/Delete/@s.Id">Eliminar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (Model.Count == 0)
+{
+    <p id="lblNoResults">No se encontraron proveedores</p>
+}

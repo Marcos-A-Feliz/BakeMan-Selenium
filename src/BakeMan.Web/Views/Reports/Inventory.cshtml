@@ -1,0 +1,21 @@
+@model InventoryReport
+@{ ViewData["Title"] = "Reporte de inventario"; }
+<h2>Reporte de inventario valorizado</h2>
+<p>Generado: <span id="lblGenerated">@Model.GeneratedAt.ToString("yyyy-MM-dd HH:mm:ss")</span></p>
+<table id="tblReport">
+    <thead>
+        <tr><th>Ingrediente</th><th>Stock</th><th>Precio unitario</th><th>Valor</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var i in Model.Rows)
+    {
+        <tr id="rrow-@i.Id" data-name="@i.Name">
+            <td class="name">@i.Name</td>
+            <td class="stock">@i.CurrentStock.ToString("0.##", CultureInfo.InvariantCulture)</td>
+            <td class="price">@i.UnitPrice.ToString("0.00", CultureInfo.InvariantCulture)</td>
+            <td class="value">@((i.CurrentStock * i.UnitPrice).ToString("0.00", CultureInfo.InvariantCulture))</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<p><strong>Total general: <span id="lblTotal">@Model.Total.ToString("0.00", CultureInfo.InvariantCulture)</span></strong></p>

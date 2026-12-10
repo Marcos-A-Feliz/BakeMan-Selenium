@@ -1,43 +1,41 @@
-# BakeMan Selenium
+# BakeMan - Proyecto Final (Release 1)
 
-Pruebas automatizadas con **Selenium WebDriver + C# (NUnit)** sobre una web nueva de BakeMan (ASP.NET Core MVC + SQLite).
-Tarea 4 - Programación III (ITLA). No se usa Selenium IDE: todas las pruebas son código.
+Sistema de gestión de inventario para una panadería. Web ASP.NET Core MVC con SQLite y pruebas automatizadas con
+Selenium WebDriver + NUnit (C#), sin Selenium IDE. Proyecto Final de Programación III (ITLA).
+
+## Release 1 (Sprint 1)
+| Historia | Funcionalidad | Pruebas |
+|---|---|---|
+| HU-01 | Gestionar proveedores | PRV-01, PRV-02 |
+| HU-02 | Registrar entradas de ingredientes | ENT-01, ENT-02 |
+| HU-03 | Registrar salidas de ingredientes | SAL-01, SAL-02 |
+| HU-04 | Alerta de stock bajo | ALR-01, ALR-02 |
+| HU-05 | Reporte de inventario valorizado | REP-01, REP-02 |
+| HU-06 | Panel de indicadores (dashboard) | DSH-01, DSH-02 |
+
+La base del sistema incluye inicio de sesión y gestión de ingredientes. Las historias, los criterios de aceptación y rechazo
+y los puntos de historia están en Jira y en `docs/`.
 
 ## Estructura
-- `src/BakeMan.Web`: web (login por cookies + CRUD de ingredientes), SQLite local `bakeman.db` con datos semilla.
-- `tests/BakeMan.Tests`: pruebas (Page Object Model), `Support/` (BaseTest, config, capturas, reporte).
-- `reports/`: `ReporteSelenium.html` y `screenshots/` generados al ejecutar las pruebas.
-- `docs/`: backlog de Jira (CSV de importación y Excel).
+- `src/BakeMan.Web`: aplicación web (controladores, modelos, vistas). La base SQLite `bakeman_release1.db` no se versiona: la aplicación la crea con datos semilla al iniciar.
+- `tests/BakeMan.Tests`: pruebas con Page Object Model (`Pages/`), pruebas (`Tests/`) y soporte (`Support/`).
+- `reports/`: `ReporteSelenium.html` y `screenshots/`, generados al ejecutar las pruebas.
+- `docs/`: backlog de Jira (CSV) y Excel de apoyo.
 
 ## Requisitos
-.NET 9 SDK y Google Chrome instalado (Selenium Manager descarga chromedriver automáticamente).
+.NET 9 SDK y Google Chrome. Si solo tienes el runtime 10 de ASP.NET Core, en PowerShell ejecuta antes
+`$env:DOTNET_ROLL_FORWARD="LatestMajor"`.
 
 ## Cómo ejecutar
-Crear la solución (una sola vez):
 ```
-dotnet new sln -n BakeManSelenium
-dotnet sln add src/BakeMan.Web tests/BakeMan.Tests
+dotnet build BakeManSelenium.slnx
 ```
-Terminal 1 - levantar la web (http://localhost:5080, usuario `admin` / `Admin123!`):
+Terminal 1 (web en http://localhost:5080, usuario `admin` / `Admin123!`):
 ```
 dotnet run --project src/BakeMan.Web
 ```
-Terminal 2 - ejecutar las pruebas (agregar `HEADLESS=1` para correr sin ventana):
+Terminal 2 (pruebas; agrega `HEADLESS=1` para correr sin ventana):
 ```
 dotnet test tests/BakeMan.Tests
 ```
 El reporte queda en `reports/ReporteSelenium.html`.
-
-## Historias de usuario y pruebas (15 escenarios)
-| Historia | Clase de pruebas | Escenarios |
-|---|---|---|
-| HU-03 Iniciar sesión | LoginTests | LOG-01 feliz, LOG-02 negativa, LOG-03 límites |
-| HU-04 Crear ingrediente | CreateIngredientTests | CRE-01, CRE-02, CRE-03 |
-| HU-05 Consultar y buscar | SearchIngredientTests | REA-01, REA-02, REA-03 |
-| HU-06 Actualizar | UpdateIngredientTests | UPD-01, UPD-02, UPD-03 |
-| HU-07 Eliminar con confirmación | DeleteIngredientTests | DEL-01, DEL-02, DEL-03 |
-
-Las historias HU-01, HU-02, HU-08 y HU-09 (web, framework, reporte y entrega) y todos los criterios de aceptación y rechazo están en Jira y en `docs/`.
-
-## Control de versiones
-Rama `main`. Cada commit lleva el código de la historia de usuario, por ejemplo `HU-08: pruebas en verde y reporte HTML`.
