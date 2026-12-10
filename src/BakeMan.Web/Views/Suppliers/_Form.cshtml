@@ -1,0 +1,20 @@
+@model SupplierForm
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var v) ? v : "";
+}
+<form method="post" novalidate>
+    <label for="txtName">Nombre</label>
+    <input id="txtName" name="Name" type="text" value="@Model.Name" />
+    @if (Err("Name") != "") { <span id="err-Name" class="err">@Err("Name")</span> }
+
+    <label for="txtPhone">Teléfono</label>
+    <input id="txtPhone" name="Phone" type="text" value="@Model.Phone" />
+
+    <label for="txtEmail">Correo</label>
+    <input id="txtEmail" name="Email" type="text" value="@Model.Email" />
+    @if (Err("Email") != "") { <span id="err-Email" class="err">@Err("Email")</span> }
+
+    <br />
+    <button id="btnSave" type="submit">Guardar</button>
+    <a id="lnkBackToList" class="btn" href="/Suppliers">Volver al listado</a>
+</form>
