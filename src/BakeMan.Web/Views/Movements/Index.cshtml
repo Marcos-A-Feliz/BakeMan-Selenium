@@ -1,0 +1,24 @@
+@model List<StockMovement>
+@{ ViewData["Title"] = "Movimientos"; }
+<h2>Historial de movimientos</h2>
+<table id="tblMovements">
+    <thead>
+        <tr><th>Fecha</th><th>Tipo</th><th>Ingrediente</th><th>Cantidad</th><th>Detalle</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var m in Model)
+    {
+        <tr id="mrow-@m.Id" data-ingredient="@m.Ingredient?.Name" data-type="@m.Type">
+            <td class="date">@m.Date.ToString("yyyy-MM-dd")</td>
+            <td class="type">@m.Type</td>
+            <td class="ingredient">@m.Ingredient?.Name</td>
+            <td class="quantity">@m.Quantity.ToString("0.##", CultureInfo.InvariantCulture)</td>
+            <td class="detail">@(m.Type == "Entrada" ? m.Supplier?.Name : m.Reason)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (Model.Count == 0)
+{
+    <p id="lblNoMovements">No hay movimientos registrados</p>
+}

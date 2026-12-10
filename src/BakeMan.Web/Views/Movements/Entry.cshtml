@@ -1,0 +1,46 @@
+@model MovementForm
+@functions {
+    string Err(string key) => Model.Errors.TryGetValue(key, out var v) ? v : "";
+}
+@{
+    ViewData["Title"] = "Registrar entrada";
+    var ingredients = ViewBag.Ingredients as List<Ingredient> ?? new List<Ingredient>();
+    var suppliers = ViewBag.Suppliers as List<Supplier> ?? new List<Supplier>();
+}
+<h2>Registrar entrada de ingrediente</h2>
+<form method="post" novalidate>
+    <label for="ddlIngredient">Ingrediente</label>
+    <select id="ddlIngredient" name="IngredientId">
+        <option value="">(Selecciona)</option>
+        @foreach (var i in ingredients)
+        {
+            <option value="@i.Id" selected="@(Model.IngredientId == i.Id.ToString())">@i.Name</option>
+        }
+    </select>
+    @if (Err("Ingredient") != "") { <span id="err-Ingredient" class="err">@Err("Ingredient")</span> }
+
+    <label for="txtQuantity">Cantidad</label>
+    <input id="txtQuantity" name="Quantity" type="text" value="@Model.Quantity" />
+    @if (Err("Quantity") != "") { <span id="err-Quantity" class="err">@Err("Quantity")</span> }
+
+    <label for="txtCost">Costo unitario</label>
+    <input id="txtCost" name="Cost" type="text" value="@Model.Cost" />
+    @if (Err("Cost") != "") { <span id="err-Cost" class="err">@Err("Cost")</span> }
+
+    <label for="txtDate">Fecha (aaaa-mm-dd)</label>
+    <input id="txtDate" name="Date" type="text" value="@Model.Date" />
+    @if (Err("Date") != "") { <span id="err-Date" class="err">@Err("Date")</span> }
+
+    <label for="ddlSupplier">Proveedor</label>
+    <select id="ddlSupplier" name="SupplierId">
+        <option value="">(Sin proveedor)</option>
+        @foreach (var s in suppliers)
+        {
+            <option value="@s.Id" selected="@(Model.SupplierId == s.Id.ToString())">@s.Name</option>
+        }
+    </select>
+
+    <br />
+    <button id="btnSave" type="submit">Guardar</button>
+    <a id="lnkBackToList" class="btn" href="/Movements">Ver movimientos</a>
+</form>
