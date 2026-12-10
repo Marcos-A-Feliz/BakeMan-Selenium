@@ -13,7 +13,7 @@ public class AccountController : Controller
     [HttpGet]
     public IActionResult Login()
     {
-        if (User.Identity?.IsAuthenticated == true) return Redirect("/Ingredients");
+        if (User.Identity?.IsAuthenticated == true) return Redirect("/Dashboard");
         return View();
     }
 
@@ -26,7 +26,7 @@ public class AccountController : Controller
                 new[] { new Claim(ClaimTypes.Name, DemoUser) },
                 CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(new ClaimsPrincipal(identity));
-            return Redirect("/Ingredients");
+            return Redirect("/Dashboard");
         }
         ViewBag.Error = "Usuario o contraseña incorrectos";
         return View();

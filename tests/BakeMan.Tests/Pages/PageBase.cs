@@ -32,20 +32,23 @@ public abstract class PageBase
         if (!string.IsNullOrEmpty(text)) el.SendKeys(text);
     }
 
+    // En un <select>, escribir el texto de la opcion la selecciona.
+    protected void Choose(string id, string text) => WaitFor(By.Id(id)).SendKeys(text);
+
     protected void Click(string id) => WaitFor(By.Id(id)).Click();
 
-    // Devuelve el texto del elemento o "" si no existe (para mensajes de error opcionales).
     public string TextOrEmpty(string id)
     {
         var els = Driver.FindElements(By.Id(id));
         return els.Count > 0 ? els[0].Text.Trim() : "";
     }
 
+    // Espera el texto (para mensajes de error que aparecen al recargar la pagina).
     public string WaitTextOrEmpty(string id, int seconds = 5)
-{
-    try { return WaitFor(By.Id(id), seconds).Text.Trim(); }
-    catch (WebDriverTimeoutException) { return ""; }
-}
+    {
+        try { return WaitFor(By.Id(id), seconds).Text.Trim(); }
+        catch (WebDriverTimeoutException) { return ""; }
+    }
 
     public bool Exists(string id) => Driver.FindElements(By.Id(id)).Count > 0;
 
@@ -55,6 +58,8 @@ public abstract class PageBase
     {
         get { WaitFor(By.Id("lblMessage")); return TextOrEmpty("lblMessage"); }
     }
+
+    public void Logout() => Click("lnkLogout");
 
     protected static string Url(string path) => TestConfig.BaseUrl + path;
 }

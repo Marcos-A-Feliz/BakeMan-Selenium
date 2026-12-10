@@ -25,7 +25,7 @@ public abstract class BaseTest
         var name = TestContext.CurrentContext.Test.Name;
         _test = ReportManager.Extent.CreateTest(name);
         var parts = name.Split('_');
-        if (parts.Length > 2) _test.AssignCategory(parts[2]); // CaminoFeliz / Negativa / Limites
+        if (parts.Length > 2) _test.AssignCategory(parts[2]); // Aceptacion / Rechazo
     }
 
     [TearDown]
@@ -41,21 +41,21 @@ public abstract class BaseTest
         Driver.Dispose();
     }
 
-    protected IngredientListPage LoginAsAdmin()
+    protected DashboardPage LoginAsAdmin()
     {
         new LoginPage(Driver).Open().LoginAs(TestConfig.User, TestConfig.Password);
-        return new IngredientListPage(Driver);
+        return new DashboardPage(Driver).WaitLoaded();
     }
 
-    // Precondicion para pruebas de editar/eliminar: crea un ingrediente propio de la prueba.
-    protected string CreateIngredient(string name, string stock = "10", string price = "5")
+    // Precondicion: crea un ingrediente propio de la prueba (nombre unico).
+    protected string CreateIngredient(string name, string stock, string minimum = "0", string price = "5")
     {
-        var list = new IngredientListPage(Driver);
-        list.Open();
+        var list = new IngredientListPage(Driver).Open();
         list.ClickCreate();
         var form = new IngredientFormPage(Driver);
-        form.Fill(name, "Creado por prueba automatizada", "Kilogram", stock, price, "Proveedor QA");
+        form.Fill(name, "Creado por prueba automatizada", "Kilogram", stock, minimum, price, null);
         form.Save();
+        list.WaitLoaded();
         return name;
     }
 }
