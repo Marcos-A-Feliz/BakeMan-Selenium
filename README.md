@@ -26,12 +26,15 @@ y los puntos de historia están en Jira y en `docs/`.
 .NET 9 SDK y Microsoft Edge. Si solo tienes el runtime 10 de ASP.NET Core, en PowerShell ejecuta antes
 `$env:DOTNET_ROLL_FORWARD="LatestMajor"`.
 
-Se realizó un Hotfix debido a errores con chrome, ahora los test se ejecutan con Edge.
 Selenium 4.27 no puede descargar `msedgedriver` por su cuenta (el dominio que usa, `msedgedriver.azureedge.net`, ya no
-existe). Descarga la versión igual a la de tu Edge desde `https://msedgedriver.microsoft.com/<versión>/edgedriver_win64.zip`,
-descomprímela y agrega su carpeta al PATH antes de ejecutar las pruebas:
+existe). Hay que descargarlo una vez, con la misma versión de tu Edge (se ve en `edge://settings/help`). Para Edge
+158.0.4370.61:
 ```
-$env:PATH = "$env:LOCALAPPDATA\msedgedriver\<versión>;$env:PATH"
+$v = "158.0.4370.61"
+$dir = "$env:LOCALAPPDATA\msedgedriver\$v"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest "https://msedgedriver.microsoft.com/$v/edgedriver_win64.zip" -OutFile "$dir\edgedriver.zip"
+Expand-Archive "$dir\edgedriver.zip" -DestinationPath $dir -Force
 ```
 
 ## Cómo ejecutar
@@ -42,8 +45,10 @@ Terminal 1 (web en http://localhost:5080, usuario `admin` / `Admin123!`):
 ```
 dotnet run --project src/BakeMan.Web
 ```
-Terminal 2 (pruebas; agrega `HEADLESS=1` para correr sin ventana):
+Terminal 2 (pruebas). La primera línea es obligatoria en cada terminal nueva: pone `msedgedriver` en el PATH. Para correr
+sin ventana agrega `$env:HEADLESS="1"`.
 ```
+$env:PATH = "$env:LOCALAPPDATA\msedgedriver\158.0.4370.61;$env:PATH"
 dotnet test tests/BakeMan.Tests
 ```
 El reporte queda en `reports/ReporteSelenium.html`.
