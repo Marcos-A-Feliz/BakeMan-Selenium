@@ -23,8 +23,15 @@ y los puntos de historia están en Jira y en `docs/`.
 - `docs/`: backlog de Jira (CSV) y Excel de apoyo.
 
 ## Requisitos
-.NET 9 SDK y Google Chrome. Si solo tienes el runtime 10 de ASP.NET Core, en PowerShell ejecuta antes
+.NET 9 SDK y Microsoft Edge. Si solo tienes el runtime 10 de ASP.NET Core, en PowerShell ejecuta antes
 `$env:DOTNET_ROLL_FORWARD="LatestMajor"`.
+
+Selenium 4.27 no puede descargar `msedgedriver` por su cuenta (el dominio que usa, `msedgedriver.azureedge.net`, ya no
+existe). Descarga la versión igual a la de tu Edge desde `https://msedgedriver.microsoft.com/<versión>/edgedriver_win64.zip`,
+descomprímela y agrega su carpeta al PATH antes de ejecutar las pruebas:
+```
+$env:PATH = "$env:LOCALAPPDATA\msedgedriver\<versión>;$env:PATH"
+```
 
 ## Cómo ejecutar
 ```
