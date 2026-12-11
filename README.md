@@ -26,6 +26,7 @@ y los puntos de historia están en Jira y en `docs/`.
 .NET 9 SDK y Microsoft Edge. Si solo tienes el runtime 10 de ASP.NET Core, en PowerShell ejecuta antes
 `$env:DOTNET_ROLL_FORWARD="LatestMajor"`.
 
+Se realizó un Hotfix debido a errores con chrome, ahora los test se ejecutan con Edge.
 Selenium 4.27 no puede descargar `msedgedriver` por su cuenta (el dominio que usa, `msedgedriver.azureedge.net`, ya no
 existe). Descarga la versión igual a la de tu Edge desde `https://msedgedriver.microsoft.com/<versión>/edgedriver_win64.zip`,
 descomprímela y agrega su carpeta al PATH antes de ejecutar las pruebas:
