@@ -3,7 +3,7 @@ using BakeMan.Tests.Pages;
 using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using OpenQA.Selenium;
-using OpenQA.Selenium.Chrome;
+using OpenQA.Selenium.Edge;
 
 namespace BakeMan.Tests.Support;
 
@@ -15,11 +15,12 @@ public abstract class BaseTest
     [SetUp]
     public void SetUp()
     {
-        var options = new ChromeOptions();
+        var options = new EdgeOptions();
         if (TestConfig.Headless) options.AddArgument("--headless=new");
         options.AddArgument("--window-size=1366,900");
         options.AddArgument("--disable-notifications");
-        Driver = new ChromeDriver(options); // Selenium Manager descarga chromedriver solo
+        options.AddArgument("--disable-gpu");
+        Driver = new EdgeDriver(options); // Selenium Manager descarga edgedriver solo
         Driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(30);
 
         var name = TestContext.CurrentContext.Test.Name;
